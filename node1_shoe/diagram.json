@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "NNV Inventors",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": -134.18, "left": -223.28, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -121.66, "left": 153.83, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 207.8, "left": -201.6, "attrs": { "color": "red", "label": "PANIC" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 186.35, "left": 153.6, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led", "top": 130.8, "left": 253.4, "attrs": { "color": "red", "label": "STATUS" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 223.2, "left": 49.8, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "imu:VCC", "red", [] ],
+    [ "esp:GND.1", "imu:GND", "black", [] ],
+    [ "esp:21", "imu:SDA", "green", [] ],
+    [ "esp:22", "imu:SCL", "blue", [] ],
+    [ "esp:3V3", "oled:VCC", "red", [] ],
+    [ "esp:GND.2", "oled:GND", "black", [] ],
+    [ "esp:21", "oled:SDA", "green", [] ],
+    [ "esp:22", "oled:SCL", "blue", [] ],
+    [ "esp:4", "btn:1.r", "orange", [] ],
+    [ "btn:2.r", "esp:GND.1", "black", [] ],
+    [ "esp:2", "r1:1", "red", [] ],
+    [ "r1:2", "led:A", "red", [] ],
+    [ "led:C", "esp:GND.2", "black", [] ],
+    [ "esp:25", "bz:2", "purple", [] ],
+    [ "bz:1", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
